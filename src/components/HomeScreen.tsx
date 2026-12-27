@@ -1,11 +1,12 @@
 import type { CSSProperties } from 'react'
-import { ArrowRight, BookOpen, ChevronRight, Flame, Github, LockKeyhole, Play, RotateCcw, ShieldCheck, Sparkles } from 'lucide-react'
+import { ArrowRight, BookOpen, ChevronRight, Flame, FlaskConical, Github, LockKeyhole, Play, RotateCcw, ShieldCheck, Sparkles } from 'lucide-react'
 import { HOME_TIPS, MODELS, PRICE_SNAPSHOT, STARTER_MODEL_IDS, getModel } from '../game/data'
 import { ARCHETYPES, MODEL_UNLOCKS, nextPermanentUnlock } from '../game/engine'
 import type { ArchetypeId, MetaProgress, RunState, Settings } from '../game/types'
 import { BrandMark, ThemeShellControls, TinyTag } from './Common'
 
 export function HomeScreen({
+  onLab,
   meta,
   settings,
   selectedModel,
@@ -22,6 +23,7 @@ export function HomeScreen({
   onSound,
   onMotion,
 }: {
+  onLab: () => void
   meta: MetaProgress
   settings: Settings
   selectedModel: string
@@ -47,7 +49,7 @@ export function HomeScreen({
   return (
     <main className="home-screen">
       <header className="home-nav">
-        <BrandMark />
+        <button className="lab-brand" onClick={onLab} aria-label="返回真实实验大厅"><BrandMark /></button>
         <div className="home-nav-right">
           <button className="nav-text-button" onClick={onOpenGuide}><BookOpen size={15} />怎么玩</button>
           <button className="nav-text-button" onClick={onOpenAtlas}><Github size={15} />价格图鉴</button>
@@ -57,7 +59,7 @@ export function HomeScreen({
 
       <section className="home-hero">
         <div className="hero-copy">
-          <div className="hero-kicker"><span className="live-dot" /> OFFLINE AGENT ROGUELIKE <b>v2.0</b></div>
+          <div className="hero-kicker"><span className="live-dot" /> 经典模式 · ROGUELIKE <b>v3.0</b></div>
           <h1>
             <span>上下文是燃料。</span>
             <strong>现在，点火。</strong>
@@ -70,6 +72,7 @@ export function HomeScreen({
               <button className="secondary-button big" onClick={onContinue}><RotateCcw size={16} />{savedRun.screen === 'summary' || savedRun.screen === 'review' ? '查看上次结算' : '继续未完成项目'}</button>
             )}
           </div>
+          <button className="nav-text-button" onClick={onLab}><FlaskConical size={15} />返回真实实验大厅</button>
 
           <div className="hero-proof">
             <span><ShieldCheck size={15} />不调用真实 API</span>

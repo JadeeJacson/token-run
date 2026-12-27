@@ -4,6 +4,7 @@ import { BrandMark, ResourceBar, ThemeShellControls, TinyTag } from './component
 import { EncounterScreen } from './components/EncounterScreen'
 import { EventScreen, ReviewScreen, RewardScreen, SummaryScreen } from './components/FlowScreens'
 import { HomeScreen } from './components/HomeScreen'
+import { LabScreen } from './components/lab/LabScreen'
 import { GuideOverlay, PriceAtlas } from './components/Overlays'
 import { RouteMap } from './components/RouteMap'
 import { PRICE_SNAPSHOT, STARTER_MODEL_IDS, getModel } from './game/data'
@@ -46,6 +47,7 @@ const DEFAULT_SETTINGS: Settings = {
 
 type Overlay = 'atlas' | 'guide' | null
 export default function App() {
+  const [lab, setLab] = useState(true)
   const [meta, setMeta] = useState<MetaProgress>(() => normalizeMeta(readStorage(STORAGE_META, DEFAULT_META)))
   const [settings, setSettings] = useState<Settings>(() => readStorage(STORAGE_SETTINGS, DEFAULT_SETTINGS))
   const [savedRun, setSavedRun] = useState<RunState | null>(() => {
@@ -189,10 +191,23 @@ export default function App() {
     audioDirector.play('reward')
   }
 
+  if (lab) {
+    return <LabScreen
+      settings={settings}
+      hasClassicSave={!!savedRun}
+      onClassic={() => setLab(false)}
+      onTheme={toggleTheme}
+      onShell={toggleShell}
+      onSound={toggleSound}
+      onMotion={toggleMotion}
+    />
+  }
+
   if (!run) {
     return (
       <div className="app-root home-root">
         <HomeScreen
+          onLab={() => setLab(true)}
           meta={meta}
           settings={settings}
           selectedModel={selectedStartModel}

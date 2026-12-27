@@ -8,9 +8,10 @@ export const STORAGE_META = 'token-burner.meta.v1'
 export const STORAGE_RUN = 'token-burner.active-run.v1'
 export const STORAGE_SETTINGS = 'token-burner.settings.v1'
 export const STORAGE_MODEL = 'token-burner.start-model.v1'
+export const STORAGE_LAB = 'token-burner.lab.v1'
 
 /** 全部由本游戏写入的键，供错误兜底时一键清理。 */
-export const STORAGE_KEYS: string[] = [STORAGE_META, STORAGE_RUN, STORAGE_SETTINGS, STORAGE_MODEL]
+export const STORAGE_KEYS: string[] = [STORAGE_META, STORAGE_RUN, STORAGE_SETTINGS, STORAGE_MODEL, STORAGE_LAB]
 
 export function readStorage<T>(key: string, fallback: T): T {
   try {
